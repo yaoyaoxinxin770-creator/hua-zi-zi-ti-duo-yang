@@ -1,0 +1,11 @@
+{
+  "name": "chinese-fancy-text",
+  "version": "1.1.0",
+  "private": true,
+  "description": "中文优先的离线花字与昵称装饰工具",
+  "scripts": {
+    "serve": "node serve.cjs",
+    "sync-fonts": "node sync-fonts.cjs"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7f2">
+  <title>花字小铺 · 中文也可以很特别</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script defer src="js/fonts-data.js"></script>
+  <script defer src="js/styles.js"></script>
+  <script defer src="js/inlay.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true">✿</span><span>花字小铺</span><span class="brand-en">TEXT STUDIO</span></a>
+    <span class="offline"><span></span> 输入仅在本机处理</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">把小心思，藏进每一个字里</p><h1>让图案，<span>嵌进字里<svg viewBox="0 0 270 15" aria-hidden="true"><path d="M3 10 Q130 0 267 9"/></svg></span>。</h1><p class="subtitle">圆环、斜线、波浪叠进汉字；爱心和小花也能做成图片。</p></div>
+      <div class="hero-flower" aria-hidden="true">✳<span>让文字开花</span><i>✧</i></div>
+    </section>
+    <section class="workspace" aria-label="花字编辑与预览">
+      <aside class="editor-panel">
+        <div class="panel-head"><h2>先写点什么</h2><span>01 / 输入</span></div>
+        <label class="sr-only" for="text-input">需要生成花字的文字</label>
+        <textarea id="text-input" maxlength="1000" spellcheck="false" placeholder="输入中文、英文或你的昵称…">小心短信</textarea>
+        <div class="input-footer"><span id="char-count"></span><button class="text-button" id="clear" type="button">清空</button></div>
+        <div class="samples"><span>试一句</span><button type="button" data-sample="小云">小云</button><button type="button" data-sample="愿你每天都有好心情">好心情</button><button type="button" data-sample="Hello 小云">中英混合</button></div>
+        <div class="selected-preview"><div class="panel-head"><h2>你的花字</h2><span>02 / 预览</span></div><p id="selected-name"></p><div id="selected-output" tabindex="0"></div><button type="button" id="copy-selected" class="primary-button">复制这款花字 <span aria-hidden="true">↗</span></button><button type="button" id="save-png" class="outline-button save-png">保存透明 PNG ↓</button><p id="selected-note" class="selected-note"></p></div>
+        <div class="tip"><span aria-hidden="true">✦</span><p>可复制款用 Unicode 符号叠进字里，粘贴效果取决于目标字体。图片款保存后可保留图案的位置。</p></div>
+      </aside>
+      <section class="styles-panel" aria-label="样式列表">
+        <div class="styles-heading"><div><h2>挑一个喜欢的样式 <span id="style-count"></span></h2><p>先看字内特效，点预览即可放大。</p></div><button type="button" id="download" class="outline-button">导出 TXT ↓</button></div>
+        <div class="filters" role="group" aria-label="筛选样式">
+          <button type="button" data-category="embedded" aria-pressed="true" class="active">字内特效</button><button type="button" data-category="chinese" aria-pressed="false">字间装饰</button><button type="button" data-category="nickname" aria-pressed="false">昵称边框</button><button type="button" data-category="layout" aria-pressed="false">文字排版</button><button type="button" data-category="english" aria-pressed="false">英文花体</button><button type="button" data-category="favorites" aria-pressed="false">我的收藏</button>
+        </div>
+        <p id="category-note" class="category-note"></p>
+        <div id="style-grid" class="style-grid"></div>
+        <p id="empty-state" class="empty-state" hidden></p>
+      </section>
+    </section>
+  </main>
+  <footer><span>✿ 花字小铺 · 小小装饰，大大开心</span><span>基于 <a href="https://github.com/waterrmalann/fancy-fonts-generator" target="_blank" rel="noopener noreferrer">Fancy Fonts Generator</a> 改造 · MIT</span></footer>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
