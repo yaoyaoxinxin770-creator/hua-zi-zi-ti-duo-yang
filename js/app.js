@@ -31,13 +31,39 @@
     }
     else element.textContent = output(rule);
   }
+  // Touch devices and embedded pages often ignore download links, so they get a save sheet instead.
+  const directDownload = window.self === window.top && !matchMedia('(pointer: coarse)').matches;
+  let sheetReturnFocus = null;
+  function openSheet({ title, hint, image, text }) {
+    sheetReturnFocus = document.activeElement;
+    $('save-sheet-title').textContent = title;
+    $('save-sheet-hint').textContent = hint;
+    $('save-sheet-image').hidden = !image;
+    $('save-sheet-image').src = image || '';
+    $('save-sheet-image').alt = image ? title : '';
+    $('save-sheet-text').hidden = $('save-sheet-copy').hidden = !text;
+    $('save-sheet-text').value = text || '';
+    $('save-sheet').hidden = false;
+    document.body.classList.add('sheet-open');
+    $('save-sheet-close').focus({ preventScroll:true });
+  }
+  function closeSheet() {
+    $('save-sheet').hidden = true;
+    document.body.classList.remove('sheet-open');
+    $('save-sheet-image').src = '';
+    if (sheetReturnFocus && sheetReturnFocus.isConnected) sheetReturnFocus.focus({ preventScroll:true });
+  }
   async function savePng(rule) {
     if (!nonempty()) return;
     const imageText = rule.imageOnly ? currentText() : output(rule);
     if (!window.FlowerInlay.canRender(imageText)) {showToast('PNG 最多支持 240 字符、24 行，请缩短输入');return;}
     try {
-      await window.FlowerInlay.save(rule,imageText);
-      showToast('已保存透明 PNG，图案位置会保留');
+      if (directDownload) {
+        await window.FlowerInlay.save(rule,imageText);
+        showToast('已保存透明 PNG，图案位置会保留');
+      } else {
+        openSheet({ title:rule.name, hint:'长按图片，选择「保存图片」或「添加到照片」。电脑上可右键另存为。', image:await window.FlowerInlay.dataUrl(rule,imageText) });
+      }
     } catch { showToast('图片保存失败，请重新打开页面后再试'); }
   }
   function visibleRules() { return rules.filter(rule => category === 'favorites' ? favorites.has(rule.id) : rule.category === category); }
@@ -174,12 +200,30 @@
   $('download').addEventListener('click',() => {
     if (!nonempty()) return;
     const content = visibleRules().filter(rule => !rule.imageOnly).map(rule => '【' + rule.name + '】\r\n' + output(rule)).join('\r\n\r\n');
+    if (!directDownload) {
+      openSheet({ title:'当前分类的全部花字', hint:'手机上无法直接下载 TXT，点「复制全部」后粘贴到备忘录即可。', text:content.replace(/\r\n/g,'\n') });
+      return;
+    }
     const blob = new Blob(['\uFEFF' + content],{ type:'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const anchor = node('a'); anchor.href = url; anchor.download = '花字小铺-' + category + '.txt';
     document.body.append(anchor); anchor.click(); anchor.remove();
     setTimeout(() => URL.revokeObjectURL(url),1000);
     showToast('已导出当前分类的花字');
+  });
+  $('save-sheet-close').addEventListener('click', closeSheet);
+  $('save-sheet').addEventListener('click', event => { if (event.target === $('save-sheet')) closeSheet(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !$('save-sheet').hidden) closeSheet(); });
+  $('save-sheet-copy').addEventListener('click', async () => {
+    const text = $('save-sheet-text').value;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('已复制，去粘贴吧 ✿');
+    } catch {
+      $('save-sheet-text').focus();
+      $('save-sheet-text').select();
+      showToast(document.execCommand('copy') ? '已复制，去粘贴吧 ✿' : '文字已选中，请长按复制');
+    }
   });
   render();
   document.fonts.load('60px "Flower Text Preview"').then(render).catch(() => showToast('本地预览字体加载失败，请检查 fonts 文件夹是否完整'));

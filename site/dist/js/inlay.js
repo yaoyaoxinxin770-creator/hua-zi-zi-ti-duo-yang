@@ -74,15 +74,20 @@
     canvas.setAttribute('aria-label',rule.name+'：'+text);
     return canvas;
   }
-  async function save(rule,text) {
+  async function exportCanvas(rule,text) {
     await document.fonts.load('60px '+family,text);
     await document.fonts.ready;
-    const canvas=renderCanvas(rule,text);
+    return renderCanvas(rule,text);
+  }
+  async function save(rule,text) {
+    const canvas=await exportCanvas(rule,text);
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
     if (!blob) throw new Error('PNG生成失败');
     const url=URL.createObjectURL(blob),anchor=document.createElement('a');
     anchor.href=url;anchor.download='花字小铺-'+rule.name+'.png';document.body.append(anchor);
     anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
-  window.FlowerInlay={ renderCanvas,save,canRender };
+  // Phones and embedded viewers often block file downloads; a data URL image can be long-pressed to save.
+  async function dataUrl(rule,text) { return (await exportCanvas(rule,text)).toDataURL('image/png'); }
+  window.FlowerInlay={ renderCanvas,save,dataUrl,canRender };
 })();

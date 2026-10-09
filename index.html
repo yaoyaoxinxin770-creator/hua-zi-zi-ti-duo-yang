@@ -43,6 +43,16 @@
     </section>
   </main>
   <footer><span>✿ 花字小铺 · 小小装饰，大大开心</span><span>基于 <a href="https://github.com/waterrmalann/fancy-fonts-generator" target="_blank" rel="noopener noreferrer">Fancy Fonts Generator</a> 改造 · MIT</span></footer>
+  <div id="save-sheet" class="save-sheet" role="dialog" aria-modal="true" aria-labelledby="save-sheet-title" hidden>
+    <div class="save-sheet-box">
+      <div class="save-sheet-head"><h2 id="save-sheet-title"></h2><button type="button" id="save-sheet-close" class="text-button">关闭</button></div>
+      <p id="save-sheet-hint" class="save-sheet-hint"></p>
+      <img id="save-sheet-image" class="save-sheet-image" alt="">
+      <label class="sr-only" for="save-sheet-text">导出的花字文本</label>
+      <textarea id="save-sheet-text" readonly></textarea>
+      <button type="button" id="save-sheet-copy" class="primary-button">复制全部 <span aria-hidden="true">↗</span></button>
+    </div>
+  </div>
   <div id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
